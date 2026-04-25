@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AQI Precautions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page-glow page-glow-left" aria-hidden="true"></div>
+<div class="page-glow page-glow-right" aria-hidden="true"></div>
+
+<div class="dashboard-topbar">
+  <div class="brand-mark">AQI Precautions Guide</div>
+  <div class="topbar-actions">
+    <span class="profile-pill" id="precaution-user">User</span>
+    <span class="profile-pill soft" id="precaution-age-group">Age Group</span>
+    <a class="logout-link" href="/logout">Logout</a>
+  </div>
+</div>
+
+<header>
+  <p class="eyebrow">Personal Safety View</p>
+  <h1>Age-Aware AQI Precautions</h1>
+  <p>Detailed precautions, indoor actions, symptom watch points, and suggested yoga visuals based on today's AQI and your logged-in age profile.</p>
+</header>
+
+<div class="container precautions-layout">
+  <div class="page-actions">
+    <a href="/">
+      <button class="btn back-btn">Back to Dashboard</button>
+    </a>
+  </div>
+
+  <div class="card precaution-hero">
+    <p class="section-label">Current Guidance</p>
+    <h2 id="aqi-category">Loading...</h2>
+    <div class="aqi-value" id="aqi-value">--</div>
+    <p id="aqi-message" class="advice">--</p>
+    <p id="clinical-note" class="age-note">--</p>
+  </div>
+
+  <div class="precaution-grid">
+    <div class="card precaution-card">
+      <h3>General Precautions</h3>
+      <ul id="general-precautions"></ul>
+    </div>
+
+    <div class="card precaution-card">
+      <h3>Age-Based Precautions</h3>
+      <p class="advice" id="age-profile-note"></p>
+      <ul id="age-precautions"></ul>
+    </div>
+
+    <div class="card precaution-card">
+      <h3>Indoor / Home Actions</h3>
+      <ul id="home-actions"></ul>
+    </div>
+
+    <div class="card precaution-card">
+      <h3>Symptom Watch</h3>
+      <ul id="symptom-watch"></ul>
+    </div>
+  </div>
+
+  <div class="card yoga-section">
+    <div class="section-heading left-align">
+      <p class="section-label">Recommended Yoga</p>
+      <h3>Indoor Yoga and Breathing Guidance</h3>
+    </div>
+    <div class="yoga-grid" id="yoga-grid"></div>
+  </div>
+</div>
+
+<script src="precautions.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AQI Forecast Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<div class="page-glow page-glow-left" aria-hidden="true"></div>
+<div class="page-glow page-glow-right" aria-hidden="true"></div>
+
+<aside class="chatbot-shell" id="chatbot-shell">
+  <button class="chatbot-toggle" id="chatbot-toggle" type="button" aria-label="Open AQI assistant">
+    <span class="chatbot-toggle-icon">+</span>
+    <span>AQI Assistant</span>
+  </button>
+
+  <section class="chatbot-panel hidden" id="chatbot-panel" aria-live="polite">
+    <div class="chatbot-header">
+      <div>
+        <p class="chatbot-eyebrow">Quick Answers</p>
+        <h3>AQI Chat Assistant</h3>
+      </div>
+      <button class="chatbot-close" id="chatbot-close" type="button" aria-label="Close AQI assistant">x</button>
+    </div>
+
+    <div class="chatbot-messages" id="chatbot-messages"></div>
+
+    <div class="chatbot-suggestions" id="chatbot-suggestions">
+      <button type="button" class="chatbot-chip">What is today's AQI?</button>
+      <button type="button" class="chatbot-chip">Precautions for tomorrow</button>
+      <button type="button" class="chatbot-chip">AQI on 2026-04-25</button>
+      <button type="button" class="chatbot-chip">What is the average AQI of the last 7 days?</button>
+      <button type="button" class="chatbot-chip">Can I go outside on Sunday?</button>
+    </div>
+
+    <form class="chatbot-form" id="chatbot-form">
+      <input
+        id="chatbot-input"
+        class="chatbot-input"
+        type="text"
+        placeholder="Ask by date: AQI on 2026-04-25 or precautions for Sunday"
+        autocomplete="off"
+      >
+      <button class="chatbot-send" type="submit">Send</button>
+    </form>
+  </section>
+</aside>
+
+<div class="dashboard-topbar">
+  <div class="brand-mark">AQI Forecast Dashboard</div>
+  <div class="topbar-actions">
+    <span class="profile-pill" id="dashboard-username">User</span>
+    <span class="profile-pill soft" id="dashboard-age-group">Age Group</span>
+    <a class="logout-link" href="/logout">Logout</a>
+  </div>
+</div>
+
+<header>
+  <p class="eyebrow">Environmental Health Monitor</p>
+  <h1>AQI Health Advisory Dashboard</h1>
+  <p>Live current AQI, a 7-day forecast, age-aware precautions, and quick guidance in one cleaner dashboard.</p>
+</header>
+
+<div class="center-btn">
+  <a href="/precautions">
+    <button class="btn precaution-btn">View Health Precautions + Yoga</button>
+  </a>
+</div>
+
+<div class="container">
+  <div class="profile-summary card">
+    <div class="profile-summary-item">
+      <p class="section-label">Logged In User</p>
+      <h3 id="dashboard-user-summary">Sushant</h3>
+    </div>
+    <div class="profile-summary-item">
+      <p class="section-label">Precaution Profile</p>
+      <h3 id="dashboard-age-summary">Child / Teen (1-18)</h3>
+    </div>
+    <div class="profile-summary-item wide">
+      <p class="section-label">Personal Health Note</p>
+      <p class="advice" id="dashboard-age-note">Age-based suggestions will appear here.</p>
+    </div>
+  </div>
+
+  <div class="card" id="current-card">
+    <p class="section-label">Current Conditions</p>
+    <h2 id="current-date">Loading...</h2>
+    <div class="aqi-value" id="current-aqi">--</div>
+    <p id="current-advice" class="advice">--</p>
+    <p id="current-age-advice" class="age-note">Age-aware note loading...</p>
+  </div>
+
+  <div class="section-heading">
+    <p class="section-label">Weekly Outlook</p>
+    <h3>7-Day Forecast</h3>
+  </div>
+  <div id="forecast-grid" class="grid"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
